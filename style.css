@@ -1,0 +1,251 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Courier+Prime:wght@400;700&display=swap');
+
+:root {
+  --paper: #f1ebdd;
+  --paper-card: #f7f2e6;
+  --ink: #26221c;
+  --ink-soft: #5a5346;
+  --ink-faint: #7a7261;
+  --indigo: #3a4664;
+  --stamp: #b3401f;
+  --sage: #5c7a52;
+  --amber: #c48a2c;
+  --line: #c9c2b2;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--paper);
+  background-image: radial-gradient(circle at 1px 1px, rgba(38,34,28,0.06) 1px, transparent 0);
+  background-size: 18px 18px;
+  font-family: 'Source Serif 4', Georgia, serif;
+  color: var(--ink);
+  padding: 24px 16px 60px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wrap { max-width: 640px; margin: 0 auto; }
+
+header { margin-bottom: 22px; }
+
+.header-top { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+
+.eyebrow {
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--indigo);
+}
+
+h1 {
+  font-family: 'Courier Prime', monospace;
+  font-weight: 700;
+  font-size: 28px;
+  margin: 2px 0 6px;
+}
+
+.sub { margin: 0; font-size: 15px; color: var(--ink-soft); font-style: italic; }
+
+.due-banner {
+  margin-top: 12px;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  background: #fdf0e8;
+  border: 1px solid var(--stamp);
+  color: var(--stamp);
+  font-family: 'Courier Prime', monospace;
+  font-size: 12.5px;
+  padding: 5px 10px;
+  border-radius: 3px;
+  width: fit-content;
+}
+.due-banner.show { display: inline-flex; }
+
+.slip {
+  background: var(--paper-card);
+  border: 1px dashed var(--indigo);
+  border-radius: 4px;
+  padding: 14px 16px 16px;
+  margin-bottom: 24px;
+}
+
+.slip-label {
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--indigo);
+  margin-bottom: 10px;
+}
+
+.slip-row { display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+
+input[type="text"], input[type="date"] {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 15px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: #fffdf8;
+  color: var(--ink);
+  outline: none;
+}
+input[type="text"] { flex: 1; min-width: 140px; }
+#subject { max-width: 160px; }
+
+.date-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.date-label input { font-family: 'Courier Prime', monospace; font-size: 13px; padding: 6px 8px; }
+
+button { cursor: pointer; }
+
+#add-btn {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Courier Prime', monospace;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  padding: 8px 14px;
+  background: var(--indigo);
+  color: #fff;
+  border: none;
+  border-radius: 3px;
+}
+
+.empty {
+  font-size: 14px;
+  color: var(--ink-faint);
+  font-style: italic;
+  padding: 20px 4px;
+  display: none;
+}
+.empty.show { display: block; }
+
+.grid { display: flex; flex-direction: column; gap: 14px; }
+
+.card {
+  background: var(--paper-card);
+  border: 1.5px solid var(--indigo);
+  border-radius: 5px;
+  padding: 14px 16px;
+  box-shadow: 2px 3px 0 rgba(38,34,28,0.06);
+}
+.card.due { border-color: var(--stamp); }
+.card.complete { border-color: var(--sage); }
+
+.card-top-row { display: flex; justify-content: space-between; align-items: flex-start; }
+
+.card-subject {
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--indigo);
+  margin-bottom: 2px;
+}
+
+.card-title { font-size: 18px; font-weight: 600; line-height: 1.25; }
+
+.delete-btn {
+  background: transparent;
+  border: none;
+  color: #a89f8c;
+  padding: 4px;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.card-meta { font-size: 12.5px; color: var(--ink-faint); margin-top: 4px; margin-bottom: 12px; }
+
+.stub-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+
+.stub {
+  position: relative;
+  border: 1.5px solid var(--line);
+  border-radius: 3px;
+  padding: 4px 8px;
+  min-width: 46px;
+  text-align: center;
+  background: #fffdf8;
+  overflow: hidden;
+}
+.stub .stub-label { display: block; font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 11.5px; }
+.stub .stub-date { display: block; font-family: 'Courier Prime', monospace; font-size: 9.5px; color: #8a8271; }
+.stub.done { border-color: var(--sage); }
+.stub.done .stub-label { color: var(--sage); }
+.stub.due-next { border-color: var(--stamp); }
+.stub.due-next .stub-label { color: var(--stamp); }
+.stub.soon-next { border-color: var(--amber); }
+.stub.soon-next .stub-label { color: var(--amber); }
+
+.stamp-mark {
+  position: absolute; top: 1px; right: 3px; font-size: 11px; color: var(--sage);
+}
+
+.stamp-anim {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-family: 'Courier Prime', monospace; font-weight: 700; font-size: 9px;
+  color: var(--stamp); background: #fffdf8; border: 1.5px solid var(--stamp); border-radius: 3px;
+  animation: stampIn 0.48s ease-out forwards;
+}
+
+@keyframes stampIn {
+  0% { transform: scale(2.6) rotate(-14deg); opacity: 0; }
+  55% { transform: scale(0.92) rotate(-6deg); opacity: 1; }
+  75% { transform: scale(1.08) rotate(-8deg); }
+  100% { transform: scale(1) rotate(-8deg); opacity: 1; }
+}
+
+.footer-text { font-size: 12.5px; color: var(--ink-faint); font-style: italic; }
+.footer-text.complete { color: var(--sage); }
+
+.review-btn {
+  font-family: 'Courier Prime', monospace;
+  font-weight: 700;
+  font-size: 12.5px;
+  padding: 7px 12px;
+  background: var(--stamp);
+  color: #fff;
+  border: none;
+  border-radius: 3px;
+  letter-spacing: 0.02em;
+}
+
+.install-banner {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--indigo);
+  color: #fff;
+  font-family: 'Courier Prime', monospace;
+  font-size: 12.5px;
+  padding: 10px 14px;
+  border-radius: 4px;
+  margin-bottom: 18px;
+}
+.install-banner.show { display: flex; }
+.install-banner button {
+  background: #fff;
+  color: var(--indigo);
+  border: none;
+  border-radius: 3px;
+  padding: 6px 10px;
+  font-family: 'Courier Prime', monospace;
+  font-weight: 700;
+  font-size: 12px;
+}

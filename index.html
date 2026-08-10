@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Carnet de Fiches — Révision espacée</title>
+<meta name="description" content="Suivi de révision par rappel actif et répétition espacée" />
+<meta name="theme-color" content="#3a4664" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="header-top">
+        <span class="eyebrow">Fichier de révision</span>
+      </div>
+      <h1>Carnet de Fiches</h1>
+      <p class="sub">Rappel actif + répétition espacée — J+1, J+3, J+7, J+16, J+30.</p>
+      <div class="due-banner" id="due-banner">
+        <span><span id="due-count">0</span> fiche(s) à réviser aujourd'hui</span>
+      </div>
+    </header>
+
+    <div class="install-banner" id="install-banner">
+      <span>Installe l'app sur ton écran d'accueil</span>
+      <button id="install-btn">Installer</button>
+    </div>
+
+    <div class="slip">
+      <div class="slip-label">Nouvelle fiche à classer</div>
+      <div class="slip-row">
+        <input type="text" id="title" placeholder="Titre de la leçon" />
+        <input type="text" id="subject" placeholder="Matière" />
+      </div>
+      <div class="slip-row">
+        <label class="date-label">
+          Appris le
+          <input type="date" id="dateLearned" />
+        </label>
+        <button id="add-btn">+ Classer</button>
+      </div>
+    </div>
+
+    <div class="empty" id="empty">
+      Aucune fiche pour l'instant. Ajoute une leçon ci-dessus pour démarrer son calendrier de révision.
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
